@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DungeonTodo.Cli/DungeonTodo.Cli.csproj" />
+    <Project Path="src/DungeonTodo.Core/DungeonTodo.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DungeonTodo.Core.Tests/DungeonTodo.Core.Tests.csproj" />
+  </Folder>
+</Solution>
