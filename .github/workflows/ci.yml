@@ -1,0 +1,37 @@
+name: CI
+
+# When it runs: on PRs into main, and on pushes to main (e.g. after a squash merge)
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    strategy:
+      # false = if one OS fails, let the other finish, so you can see if it's one or both
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    # One copy of this job runs per OS in the matrix
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      # Put the repo onto the runner (it starts empty)
+      - uses: actions/checkout@v7
+
+      # Install the .NET SDK version that global.json asks for
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore
+
+      - name: Test
+        run: dotnet test --no-build
