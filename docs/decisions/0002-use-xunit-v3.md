@@ -1,4 +1,4 @@
-# 1. <Title>
+# 1. Choice of Unit test framework
 
 - Status: Accepted
 - Date: 2026-12-17
@@ -11,12 +11,12 @@
 
 ## Options considered
 - xUnit v3: current version, already named in the spec, works with the new test runner (MTP). // Con: many tutorials still show v2.
-- xUnit v2: built-in template, most tutorials. // Con: older, maintenance only.
+- xUnit v2: built-in template, most tutorials, common in the industry. // Con: older, maintenance only.
 - MSTest: Microsoft's own, built-in template. // Con: would mean changing the spec, no strong reason to switch.
 - NUnit: long-standing, built-in template. // Con: same as MSTest.
 
 ## Decision
-- xUnit v3, because it's modern and current, and likely what I'll meet in a professional environment
+- xUnit v3, because it's modern and current, and likely what I'll meet in a professional environment in the future (as opposed to what is available currently)
 
 ## Consequences
 - An extra one-off template install (xunit.v3.templates).
